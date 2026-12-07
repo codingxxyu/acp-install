@@ -10,6 +10,9 @@ acp-install/
 ├── 4.5.0/
 │   ├── install/         # 全新安装 4.5.0
 │   └── upgrade/         # 从上一版本升级到 4.5.0
+├── 4.5.1/
+│   ├── install/         # 全新安装 4.5.1
+│   └── upgrade/         # 从 4.5.0 升级到 4.5.1
 └── 4.6.0/
     ├── install/         # 全新安装 4.6.0
     └── upgrade/         # 从上一版本升级到 4.6.0
@@ -20,6 +23,7 @@ acp-install/
 | 版本 | install | upgrade | 官方文档 |
 |---|---|---|---|
 | 4.5.0 | [非 Alauda OS + mirror-registry](4.5.0/install/README.md)；Alauda OS 路线待补 | 待补 | https://docs.alauda.io/container_platform/4.5/install/overview.html |
+| 4.5.1 | 待补 | [4.5.0 → 4.5.1，非 Alauda OS + 外部仓库](4.5.1/upgrade/README.md) | https://docs.alauda.io/container_platform/4.5/upgrade/overview.html |
 | 4.6.0 | 待补 | 待补 | 待补（发布后填写） |
 
 ## 约定
