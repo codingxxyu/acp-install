@@ -19,7 +19,7 @@ acp-install/
 
 | 版本 | install | upgrade | 官方文档 |
 |---|---|---|---|
-| 4.5.0 | [非 Alauda OS 路线](4.5.0/install/README.md)；Alauda OS 路线待补 | 待补 | https://docs.alauda.io/container_platform/4.5/install/overview.html |
+| 4.5.0 | [非 Alauda OS + mirror-registry](4.5.0/install/README.md)；Alauda OS 路线待补 | 待补 | https://docs.alauda.io/container_platform/4.5/install/overview.html |
 | 4.6.0 | 待补 | 待补 | 待补（发布后填写） |
 
 ## 约定
@@ -34,11 +34,6 @@ acp-install/
 
 ## 文档写法
 
-每份部署或升级文档按同一结构写：
-
-1. **开工前必读**：现场值总表（✅ 已确认 / ⏳ 待填 / ⚠️ 待确认，并注明写在哪个文件）、待确认事项、总流程表、文件清单
-2. **前提条件**：逐项打勾的清单
-3. **步骤**：每步固定为「在哪执行 → 命令 → ✅ 通过标准 → ❌ 不通过」
-4. **附录**：排障（按阶段）、版本矩阵、与上一版本的差异、安全注意事项、官方文档索引
-
-命令以官方文档的写法为准：用 `ac` 远程操作集群时，在 global 集群上执行的命令块先写 `ac config use-cluster global`；非 Alauda OS 安装后在节点上做的验证，按官方用 `kubectl`。
+- 只写编号步骤和命令（1、2、3……），每步一句话说明在哪台机器上执行，不写检查清单、确认项和大段说明。
+- 现场值用 `<...>` 占位，密码用 `read -rsp` 交互输入，用完 `unset`。
+- 命令以官方文档的写法为准，文档开头附官方文档链接。
