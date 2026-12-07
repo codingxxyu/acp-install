@@ -114,18 +114,21 @@ kubectl get apprelease -A
 kubectl get pod --all-namespaces | awk '{if ($4 != "Running" && $4 != "Completed")print}' | awk -F'[/ ]+' '{if ($3 != $4)print}'
 ```
 
-### 12. 发布 Common Extensions
+### 12. 推送扩展包
 
-在有 Violet（v4.2.13 及以上）和 `plugins/` 目录的机器上执行：
+把扩展包放到一个目录里，在有 Violet 的机器上执行：
 
 ```bash
-read -rsp "Platform token: " PLATFORM_TOKEN; printf '\n'
-violet push /root/cpaas-install/installer/plugins/ --platform-address "https://<platform-address>" --platform-token "${PLATFORM_TOKEN}" --skip-push
-
-REGISTRY_ADDRESS="<registry-address>"
-REGISTRY_USERNAME="<registry-username>"
+read -rsp "Platform password: " PLATFORM_PASSWORD; printf '\n'
 read -rsp "Registry password: " REGISTRY_PASSWORD; printf '\n'
-violet push <agnostic-packages-dir> --platform-address "https://<platform-address>" --platform-token "${PLATFORM_TOKEN}" \
-  --dest-repo "${REGISTRY_ADDRESS}" --username "${REGISTRY_USERNAME}" --password "${REGISTRY_PASSWORD}"
-unset PLATFORM_TOKEN REGISTRY_PASSWORD
+
+violet push <packages-dir> \
+  --platform-address "https://<platform-address>" \
+  --platform-username "<platform-username>" \
+  --platform-password "${PLATFORM_PASSWORD}" \
+  --dest-repo "<registry-address>" \
+  --username "<registry-username>" \
+  --password "${REGISTRY_PASSWORD}"
+
+unset PLATFORM_PASSWORD REGISTRY_PASSWORD
 ```
