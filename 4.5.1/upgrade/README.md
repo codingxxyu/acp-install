@@ -126,6 +126,17 @@ bash upgrade.sh --preflight       # Summary 为 Passed 或 PassedWithWarnings
 
 `ac get productmanifests` 报 `the server doesn't have a resource type` 时，跳过这条预检，到第 10 步再做。
 
+预检报 `ResourcePatchUpgradeable` 失败（原因 `UnexemptResourcePatches`，报错只列前 5 个）时，按下面的列表把 `EXEMPT` 为空的 ResourcePatch 逐个和技术支持核对，再打豁免注解（值写目标版本，不要用 `*`），然后重跑预检：
+
+```bash
+ac config use-cluster global
+ac get resourcepatches \
+  -o custom-columns='NAME:.metadata.name,EXEMPT:.metadata.annotations.config\.cpaas\.io/exempt-for-ver'
+ac get resourcepatches <rp-name> -o yaml
+ac annotate resourcepatches <rp-name> config.cpaas.io/exempt-for-ver=4.5.1 --overwrite
+bash upgrade.sh --preflight
+```
+
 ## 二、升级 global
 
 在执行机的 `/root/cpaas-upgrade/installer/` 下执行。
@@ -144,6 +155,8 @@ ac get productmanifest v4.5.1     # READY 为 True
 ```bash
 bash upgrade.sh --preflight       # Summary 为 Passed 或 PassedWithWarnings
 ```
+
+`ResourcePatchUpgradeable` 失败时，按第 8 步的命令打豁免注解后重跑。
 
 ### 11. 发起升级
 
@@ -185,6 +198,18 @@ global 升完后，每个业务集群做一遍第 14～17 步。可以同时发�
 ```bash
 ac config use-cluster global
 bash upgrade.sh --preflight --cluster=<cluster-name>    # Summary 为 Passed 或 PassedWithWarnings
+```
+
+`ResourcePatchUpgradeable` 失败时，在业务集群上打豁免注解，再回 global 重跑预检：
+
+```bash
+ac config use-cluster <cluster-name>
+ac get resourcepatches \
+  -o custom-columns='NAME:.metadata.name,EXEMPT:.metadata.annotations.config\.cpaas\.io/exempt-for-ver'
+ac get resourcepatches <rp-name> -o yaml
+ac annotate resourcepatches <rp-name> config.cpaas.io/exempt-for-ver=4.5.1 --overwrite
+ac config use-cluster global
+bash upgrade.sh --preflight --cluster=<cluster-name>
 ```
 
 ### 15. 发起升级
